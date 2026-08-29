@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace // Banzie24</title>
+    <style>
+        :root {
+            --bg-color: #0b0b0e;
+            --card-bg: #141419;
+            --accent: #8a70d6;
+            --text-main: #ececec;
+            --text-sub: #9e9ea7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(138,112,214,0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: var(--accent);
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
+        #page2 {
+            display: none;
+        }
+
+        .photo-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+            object-fit: cover;
+            filter: contrast(105%) brightness(95%);
+        }
+
+        .photo-caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .note-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(138, 112, 214, 0.2);
+            border-radius: 16px;
+            padding: 25px;
+            line-height: 1.7;
+        }
+
+        .note-card h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .note-card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .month-tag {
+            display: inline-block;
+            background: rgba(138, 112, 214, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(138, 112, 214, 0.3);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .question-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--text-main);
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-yes {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(138,112,214,0.4);
+        }
+
+        .music-player {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            margin-top: 50px;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <header>
+        <h1>GRACE</h1>
+        <div class="tagline">Banzie24</div>
+    </header>
+
+    <div class="container">
+
+        <div id="page1" class="page">
+            <div class="photo-card">
+                <img src="grace.jpg" alt="Grace">
+                <div class="photo-caption">effortless persona 💫</div>
+            </div>
+
+            <div class="note-card">
+                <span class="month-tag">1 Month In</span>
+                <h2>quiet observations</h2>
+                <p>It’s only been about a month, but some things stand out right away. It's the way of conduct, the calm beauty, and a persona that holds its own without needing to demand attention.</p>
+                <p>Not every vibe needs to be loud to make an impact. Some just sit right with you.</p>
+            </div>
+
+            <div class="question-card">
+                <h3>Do you love me?</h3>
+                <div class="btn-group">
+                    <button class="btn btn-yes" onclick="goToNextPage()">Yes</button>
+                    <button id="noBtn" class="btn" onclick="handleNoClick()" onmouseover="moveNoBtn()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="note-card" style="border-color: var(--accent);">
+                <h2>for grace...</h2>
+                <p>From your effortless beauty to the quiet confidence in how you carry yourself, every small detail about you stands out. This past month has felt like just the opening line to something much deeper. Getting to know your persona, your warmth, and your mind has been a journey I'm taking my time to appreciate.</p>
+                <p>Building something real takes vision, patience, and the right connection. With you, every single piece just aligns naturally.</p>
+                <p style="margin-top: 25px; color: var(--accent); font-weight: 600;">Yours truly, Creata Sinistar</p>
+                <p style="font-size: 0.8rem; color: var(--text-sub); font-style: italic;">Wait for other updates...</p>
+            </div>
+
+            <div class="music-player">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7vG27yFGlW17W4k6yMviss?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>SINISTAR // 2026</footer>
+
+    <script>
+        let noClickCount = 0;
+
+        function moveNoBtn() {
+            const noBtn = document.getElementById("noBtn");
+            const x = Math.random() * (window.innerWidth - 120) - (window.innerWidth / 2 - 60);
+            const y = Math.random() * 100 - 50;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function handleNoClick() {
+            noClickCount++;
+            const noBtn = document.getElementById("noBtn");
+            if (noClickCount >= 2) {
+                noBtn.innerText = "Yes 💜";
+                noBtn.className = "btn btn-yes";
+                noBtn.onclick = goToNextPage;
+                noBtn.style.transform = "none";
+            } else {
+                moveNoBtn();
+            }
+        }
+
+        function goToNextPage() {
+            document.getElementById("page1").style.display = "none";
+            document.getElementById("page2").style.display = "flex";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
